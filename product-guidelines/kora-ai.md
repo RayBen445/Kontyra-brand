@@ -25,3 +25,18 @@ KORA is Kontyra's flagship AI intelligence layer, powering conversational agents
 - **Model Selector & Token Metrics:**
   - Context window usage bar (e.g. `12.4k / 128k tokens`).
   - Latency and throughput indicator (`48 tokens/sec`).
+
+---
+
+## 3. Sovereign Infrastructure & Cloud Space Registry
+
+All sovereign neural endpoints and model weights powering KORA are hosted across dedicated infrastructure:
+
+| Component | Architecture & Repository | Role in Ecosystem |
+| :--- | :--- | :--- |
+| **KORA AI Master Gateway** | `https://huggingface.co/spaces/ProfessorCEO/Kora-AI` | Primary OpenAI-compatible REST API Gateway & SSE Token Streamer |
+| **KORA Image Studio** | `https://huggingface.co/spaces/ProfessorCEO/Cool-SHOT-AI-IMAGINE` | Dedicated SDXL Turbo Diffusion Engine (~9s inference, zero watermarks) |
+| **KORA Intelligence Engine** | `https://huggingface.co/ProfessorCEO/KORA-v1` | Sovereign LLM reasoning weights (`kora-v1-intelligence.Q4_K_M.gguf`) |
+| **KORA Coder Engine** | `https://huggingface.co/ProfessorCEO/kora-coder-v1` | Sovereign autonomous code synthesis weights (`kora-coder-v1.Q4_K_M.gguf`) |
+| **Cloudflare R2 Media CDN** | `https://pub-ca36ec775bc2411db57b100352558ed3.r2.dev` | Immutable zero-watermark public asset and generated image storage |
+
