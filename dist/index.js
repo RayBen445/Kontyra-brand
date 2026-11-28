@@ -1,75 +1,35 @@
 // src/components/KontyraLogo.tsx
-import { jsx, jsxs } from "react/jsx-runtime";
+import { jsx } from "react/jsx-runtime";
 var KontyraLogo = ({
   className = "w-6 h-6",
-  idPrefix = "k-logo"
+  size
 }) => {
-  return /* @__PURE__ */ jsxs(
+  const sizeStyle = size ? { width: typeof size === "number" ? `${size}px` : size, height: "auto" } : void 0;
+  return /* @__PURE__ */ jsx(
     "svg",
     {
-      viewBox: "240 285 545 340",
+      viewBox: "0 0 866 491",
       className,
-      fill: "none",
+      style: sizeStyle,
+      fill: "currentColor",
       xmlns: "http://www.w3.org/2000/svg",
-      children: [
-        /* @__PURE__ */ jsxs("defs", { children: [
-          /* @__PURE__ */ jsxs(
-            "linearGradient",
-            {
-              id: `${idPrefix}-left`,
-              x1: "250",
-              y1: "300",
-              x2: "520",
-              y2: "610",
-              gradientUnits: "userSpaceOnUse",
-              children: [
-                /* @__PURE__ */ jsx("stop", { offset: "0%", stopColor: "#13D9F2" }),
-                /* @__PURE__ */ jsx("stop", { offset: "48%", stopColor: "#079BFF" }),
-                /* @__PURE__ */ jsx("stop", { offset: "100%", stopColor: "#0B45E8" })
-              ]
-            }
-          ),
-          /* @__PURE__ */ jsxs(
-            "linearGradient",
-            {
-              id: `${idPrefix}-main`,
-              x1: "440",
-              y1: "320",
-              x2: "780",
-              y2: "610",
-              gradientUnits: "userSpaceOnUse",
-              children: [
-                /* @__PURE__ */ jsx("stop", { offset: "0%", stopColor: "#1747F2" }),
-                /* @__PURE__ */ jsx("stop", { offset: "38%", stopColor: "#4B00E8" }),
-                /* @__PURE__ */ jsx("stop", { offset: "68%", stopColor: "#B000D5" }),
-                /* @__PURE__ */ jsx("stop", { offset: "100%", stopColor: "#E60082" })
-              ]
-            }
-          )
-        ] }),
-        /* @__PURE__ */ jsx(
-          "path",
-          {
-            d: "M 392.00 297.00 L 391.00 298.00 C 378.02 301.60 365.17 305.62 352.48 310.37 C 327.91 319.49 304.70 332.06 283.47 348.06 C 274.63 354.76 266.39 362.24 259.03 370.52 C 250.77 379.80 244.60 390.69 241.67 402.77 C 238.74 414.73 240.23 427.67 246.51 438.45 C 251.34 446.81 258.82 453.86 267.31 458.74 C 278.48 465.17 291.04 468.22 303.62 469.75 C 322.25 472.07 341.09 471.21 359.62 468.60 C 383.15 465.34 406.49 458.37 428.69 448.97 C 445.62 441.77 461.94 433.00 477.53 423.01 C 491.50 414.07 505.02 404.41 517.92 393.99 C 524.28 388.89 530.40 383.47 536.42 377.94 L 538.00 376.51 L 539.00 377.49 C 543.83 382.49 548.89 387.27 554.02 391.95 C 555.45 393.25 556.75 394.70 558.20 395.97 C 564.12 401.21 570.18 406.31 576.49 411.13 C 585.55 418.06 595.03 424.47 604.81 430.34 C 619.68 439.29 635.43 446.73 651.81 452.61 C 668.51 458.62 685.92 462.67 703.61 464.49 C 720.67 466.26 738.16 465.17 754.91 461.27 C 765.17 458.89 775.47 454.89 784.05 448.45 C 790.62 443.51 796.22 436.90 799.41 429.23 C 802.73 421.17 803.54 411.96 801.37 403.56 C 799.04 394.52 793.63 386.35 786.85 379.83 C 777.62 371.02 766.75 363.95 755.44 358.33 C 739.06 350.15 721.43 344.75 703.50 341.67 C 685.91 338.64 667.92 338.25 650.21 340.59 C 631.78 343.00 613.62 347.88 596.24 354.75 C 584.05 359.54 572.23 365.48 560.85 372.27 C 554.21 376.24 547.74 380.52 541.42 385.03 C 540.35 385.79 539.73 385.93 538.74 384.97 C 532.48 379.03 525.86 373.49 519.00 368.21 C 506.77 358.74 493.79 350.28 480.24 342.92 C 463.38 333.72 445.45 326.23 426.90 320.67 C 415.42 317.24 403.80 314.48 392.00 312.65 L 392.00 297.00 Z",
-            fill: `url(#${idPrefix}-left)`,
-            fillRule: "evenodd"
-          }
-        ),
-        /* @__PURE__ */ jsx(
-          "path",
-          {
-            d: "M 440.00 447.00 L 461.00 468.00 C 476.99 484.01 493.67 499.27 511.00 513.79 C 527.79 527.85 545.46 540.78 563.85 552.48 C 587.89 567.80 613.25 580.89 640.17 590.73 C 659.88 597.94 680.45 603.20 701.27 605.99 C 719.98 608.52 739.06 608.59 757.73 605.85 C 770.83 603.93 783.89 599.99 795.73 593.67 C 805.91 588.22 815.11 580.47 821.36 570.61 C 826.96 561.73 829.74 551.18 829.49 540.66 C 829.23 529.75 825.81 519.00 819.78 509.84 C 812.59 498.98 802.93 489.92 792.04 482.78 C 777.63 473.34 761.76 466.08 745.22 461.04 C 730.08 456.41 714.39 453.64 698.61 452.88 C 682.26 452.09 665.91 453.61 649.79 457.26 C 632.74 461.12 616.27 467.58 600.56 475.87 C 586.29 483.42 572.76 492.45 560.10 502.77 C 553.48 508.15 547.05 513.80 540.85 519.67 L 538.00 522.37 L 536.00 520.48 C 527.75 512.72 519.09 505.41 510.07 498.68 C 499.76 491.01 488.94 484.09 477.72 477.92 C 465.34 471.12 452.62 465.04 439.53 459.77 L 440.00 447.00 Z",
-            fill: `url(#${idPrefix}-main)`,
-            fillRule: "evenodd"
-          }
-        )
-      ]
+      role: "img",
+      "aria-label": "Kontyra",
+      children: /* @__PURE__ */ jsx(
+        "path",
+        {
+          d: "M 311 241 L 330 260 L 534 447 L 558 463 L 576 472 L 604 482 L 627 487 L 664 490 L 705 486 L 730 480 L 747 474 L 783 456 L 813 433 L 833 410 L 849 383 L 858 360 L 863 340 L 865 324 L 865 301 L 861 273 L 850 239 L 835 212 L 815 188 L 789 167 L 763 153 L 730 143 L 701 139 L 665 140 L 636 146 L 606 157 L 582 170 L 550 193 L 509 230 L 468 271 L 474 277 L 582 206 L 611 191 L 638 182 L 667 178 L 699 180 L 717 184 L 734 190 L 752 199 L 764 207 L 776 217 L 790 232 L 801 248 L 807 260 L 812 273 L 817 293 L 818 324 L 816 336 L 808 360 L 801 373 L 792 386 L 775 404 L 750 422 L 729 432 L 711 438 L 685 443 L 671 443 L 670 444 L 653 443 L 623 437 L 604 430 L 587 421 L 563 403 L 387 240 L 619 27 L 537 27 L 461 101 Z M 269 0 L 226 1 L 196 6 L 178 11 L 153 20 L 134 29 L 115 40 L 91 57 L 76 70 L 58 89 L 46 104 L 30 129 L 15 161 L 8 182 L 1 215 L 1 225 L 0 226 L 1 266 L 5 289 L 11 311 L 22 339 L 32 358 L 47 381 L 59 396 L 87 424 L 108 440 L 131 454 L 152 464 L 177 473 L 202 479 L 224 482 L 252 483 L 253 482 L 275 481 L 303 475 L 334 464 L 359 451 L 384 434 L 407 414 L 426 394 L 428 390 L 424 388 L 394 406 L 366 420 L 339 431 L 317 438 L 277 445 L 231 444 L 205 439 L 173 428 L 153 418 L 137 408 L 117 392 L 96 371 L 77 345 L 62 316 L 54 294 L 50 278 L 47 258 L 47 223 L 54 189 L 64 162 L 78 136 L 93 116 L 119 90 L 136 77 L 154 66 L 185 52 L 209 45 L 233 41 L 262 40 L 263 41 L 285 42 L 313 48 L 328 53 L 360 68 L 390 88 L 411 107 L 433 87 L 423 74 L 396 49 L 375 34 L 356 23 L 333 13 L 300 4 Z",
+          fill: "currentColor",
+          fillRule: "evenodd",
+          clipRule: "evenodd"
+        }
+      )
     }
   );
 };
 
 // src/components/KontyraLoader.tsx
-import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
+import { jsx as jsx2, jsxs } from "react/jsx-runtime";
 var KontyraLoader = ({
   variant = "neural-pulse",
   size = "md",
@@ -78,168 +38,19 @@ var KontyraLoader = ({
   customLogoNode
 }) => {
   const sizeMap = {
-    sm: "w-8 h-8",
-    md: "w-14 h-14",
-    lg: "w-20 h-20",
-    xl: "w-28 h-28"
+    sm: "w-5 h-5",
+    md: "w-8 h-8",
+    lg: "w-12 h-12",
+    xl: "w-16 h-16"
   };
-  if (variant === "laser-trace") {
-    const id = "laser-kontyra-trace";
-    return /* @__PURE__ */ jsxs2("div", { className: `flex flex-col items-center justify-center gap-3 ${className}`, children: [
-      /* @__PURE__ */ jsx2("style", { children: `
-          @keyframes laserKontyraStrokeAnim {
-            0% { stroke-dashoffset: 1400; opacity: 0.2; }
-            25% { opacity: 1; }
-            75% { opacity: 1; }
-            100% { stroke-dashoffset: 0; opacity: 0.3; }
-          }
-          .k-laser-left-anim {
-            stroke-dasharray: 500 900;
-            stroke-dashoffset: 1400;
-            animation: laserKontyraStrokeAnim 2.6s ease-in-out infinite alternate;
-          }
-          .k-laser-main-anim {
-            stroke-dasharray: 600 1000;
-            stroke-dashoffset: 1600;
-            animation: laserKontyraStrokeAnim 2.6s ease-in-out infinite alternate;
-            animation-delay: 0.3s;
-          }
-        ` }),
-      /* @__PURE__ */ jsx2("div", { className: `relative ${sizeMap[size]}`, children: /* @__PURE__ */ jsxs2(
-        "svg",
-        {
-          viewBox: "240 285 545 340",
-          className: "w-full h-full relative z-10",
-          fill: "none",
-          xmlns: "http://www.w3.org/2000/svg",
-          children: [
-            /* @__PURE__ */ jsxs2("defs", { children: [
-              /* @__PURE__ */ jsxs2("linearGradient", { id: `${id}-left`, x1: "0%", y1: "0%", x2: "100%", y2: "100%", children: [
-                /* @__PURE__ */ jsx2("stop", { offset: "0%", stopColor: "#13D9F2" }),
-                /* @__PURE__ */ jsx2("stop", { offset: "60%", stopColor: "#079BFF" }),
-                /* @__PURE__ */ jsx2("stop", { offset: "100%", stopColor: "#0B45E8" })
-              ] }),
-              /* @__PURE__ */ jsxs2("linearGradient", { id: `${id}-main`, x1: "0%", y1: "0%", x2: "100%", y2: "100%", children: [
-                /* @__PURE__ */ jsx2("stop", { offset: "0%", stopColor: "#1747F2" }),
-                /* @__PURE__ */ jsx2("stop", { offset: "35%", stopColor: "#4B00E8" }),
-                /* @__PURE__ */ jsx2("stop", { offset: "70%", stopColor: "#B000D5" }),
-                /* @__PURE__ */ jsx2("stop", { offset: "100%", stopColor: "#E60082" })
-              ] }),
-              /* @__PURE__ */ jsxs2("filter", { id: `${id}-glow`, x: "-20%", y: "-20%", width: "140%", height: "140%", children: [
-                /* @__PURE__ */ jsx2("feGaussianBlur", { stdDeviation: "3.5", result: "blur" }),
-                /* @__PURE__ */ jsxs2("feMerge", { children: [
-                  /* @__PURE__ */ jsx2("feMergeNode", { in: "blur" }),
-                  /* @__PURE__ */ jsx2("feMergeNode", { in: "SourceGraphic" })
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ jsx2(
-              "path",
-              {
-                d: "M 392.00 297.00 L 391.00 298.00 C 378.02 301.60 365.17 305.62 352.48 310.37 C 327.91 319.49 304.70 332.06 283.47 348.06 C 274.63 354.76 266.39 362.24 259.03 370.52 C 250.77 379.80 244.60 390.69 241.67 402.77 C 238.74 414.73 240.23 427.67 246.51 438.45 C 251.34 446.81 258.82 453.86 267.31 458.74 C 278.48 465.17 291.04 468.22 303.62 469.75 C 322.25 472.07 341.09 471.21 359.62 468.60 C 383.15 465.34 406.49 458.37 428.69 448.97 C 445.62 441.77 461.94 433.00 477.53 423.01 C 491.50 414.07 505.02 404.41 517.92 393.99 C 524.28 388.89 530.40 383.47 536.42 377.94 L 538.00 376.51 L 539.00 377.49 C 543.83 382.49 548.89 387.27 554.02 391.95 C 555.45 393.25 556.75 394.70 558.20 395.97 C 564.12 401.21 570.18 406.31 576.49 411.13 C 585.55 418.06 595.03 424.47 604.81 430.34 C 619.68 439.29 635.43 446.73 651.81 452.61 C 668.51 458.62 685.92 462.67 703.61 464.49 C 720.67 466.26 738.16 465.17 754.91 461.27 C 765.17 458.89 775.47 454.89 784.05 448.45 C 790.62 443.51 796.22 436.90 799.41 429.23 C 802.73 421.17 803.54 411.96 801.37 403.56 C 799.04 394.52 793.63 386.35 786.85 379.83 C 777.62 371.02 766.75 363.95 755.44 358.33 C 739.06 350.15 721.43 344.75 703.50 341.67 C 685.91 338.64 667.92 338.25 650.21 340.59 C 631.78 343.00 613.62 347.88 596.24 354.75 C 584.05 359.54 572.23 365.48 560.85 372.27 C 554.21 376.24 547.74 380.52 541.42 385.03 C 540.35 385.79 539.73 385.93 538.74 384.97 C 532.48 379.03 525.86 373.49 519.00 368.21 C 506.77 358.74 493.79 350.28 480.24 342.92 C 463.38 333.72 445.45 326.23 426.90 320.67 C 415.42 317.24 403.80 314.48 392.00 312.65 L 392.00 297.00 Z",
-                stroke: "rgba(255,255,255,0.08)",
-                strokeWidth: "6",
-                fill: "rgba(255,255,255,0.02)"
-              }
-            ),
-            /* @__PURE__ */ jsx2(
-              "path",
-              {
-                d: "M 440.00 447.00 L 461.00 468.00 C 476.99 484.01 493.67 499.27 511.00 513.79 C 527.79 527.85 545.46 540.78 563.85 552.48 C 587.89 567.80 613.25 580.89 640.17 590.73 C 659.88 597.94 680.45 603.20 701.27 605.99 C 719.98 608.52 739.06 608.59 757.73 605.85 C 770.83 603.93 783.89 599.99 795.73 593.67 C 805.91 588.22 815.11 580.47 821.36 570.61 C 826.96 561.73 829.74 551.18 829.49 540.66 C 829.23 529.75 825.81 519.00 819.78 509.84 C 812.59 498.98 802.93 489.92 792.04 482.78 C 777.63 473.34 761.76 466.08 745.22 461.04 C 730.08 456.41 714.39 453.64 698.61 452.88 C 682.26 452.09 665.91 453.61 649.79 457.26 C 632.74 461.12 616.27 467.58 600.56 475.87 C 586.29 483.42 572.76 492.45 560.10 502.77 C 553.48 508.15 547.05 513.80 540.85 519.67 L 538.00 522.37 L 536.00 520.48 C 527.75 512.72 519.09 505.41 510.07 498.68 C 499.76 491.01 488.94 484.09 477.72 477.92 C 465.34 471.12 452.62 465.04 439.53 459.77 L 440.00 447.00 Z",
-                stroke: "rgba(255,255,255,0.08)",
-                strokeWidth: "6",
-                fill: "rgba(255,255,255,0.02)"
-              }
-            ),
-            /* @__PURE__ */ jsx2(
-              "path",
-              {
-                d: "M 392.00 297.00 L 391.00 298.00 C 378.02 301.60 365.17 305.62 352.48 310.37 C 327.91 319.49 304.70 332.06 283.47 348.06 C 274.63 354.76 266.39 362.24 259.03 370.52 C 250.77 379.80 244.60 390.69 241.67 402.77 C 238.74 414.73 240.23 427.67 246.51 438.45 C 251.34 446.81 258.82 453.86 267.31 458.74 C 278.48 465.17 291.04 468.22 303.62 469.75 C 322.25 472.07 341.09 471.21 359.62 468.60 C 383.15 465.34 406.49 458.37 428.69 448.97 C 445.62 441.77 461.94 433.00 477.53 423.01 C 491.50 414.07 505.02 404.41 517.92 393.99 C 524.28 388.89 530.40 383.47 536.42 377.94 L 538.00 376.51 L 539.00 377.49 C 543.83 382.49 548.89 387.27 554.02 391.95 C 555.45 393.25 556.75 394.70 558.20 395.97 C 564.12 401.21 570.18 406.31 576.49 411.13 C 585.55 418.06 595.03 424.47 604.81 430.34 C 619.68 439.29 635.43 446.73 651.81 452.61 C 668.51 458.62 685.92 462.67 703.61 464.49 C 720.67 466.26 738.16 465.17 754.91 461.27 C 765.17 458.89 775.47 454.89 784.05 448.45 C 790.62 443.51 796.22 436.90 799.41 429.23 C 802.73 421.17 803.54 411.96 801.37 403.56 C 799.04 394.52 793.63 386.35 786.85 379.83 C 777.62 371.02 766.75 363.95 755.44 358.33 C 739.06 350.15 721.43 344.75 703.50 341.67 C 685.91 338.64 667.92 338.25 650.21 340.59 C 631.78 343.00 613.62 347.88 596.24 354.75 C 584.05 359.54 572.23 365.48 560.85 372.27 C 554.21 376.24 547.74 380.52 541.42 385.03 C 540.35 385.79 539.73 385.93 538.74 384.97 C 532.48 379.03 525.86 373.49 519.00 368.21 C 506.77 358.74 493.79 350.28 480.24 342.92 C 463.38 333.72 445.45 326.23 426.90 320.67 C 415.42 317.24 403.80 314.48 392.00 312.65 L 392.00 297.00 Z",
-                stroke: `url(#${id}-left)`,
-                strokeWidth: "9",
-                strokeLinecap: "round",
-                filter: `url(#${id}-glow)`,
-                className: "k-laser-left-anim"
-              }
-            ),
-            /* @__PURE__ */ jsx2(
-              "path",
-              {
-                d: "M 440.00 447.00 L 461.00 468.00 C 476.99 484.01 493.67 499.27 511.00 513.79 C 527.79 527.85 545.46 540.78 563.85 552.48 C 587.89 567.80 613.25 580.89 640.17 590.73 C 659.88 597.94 680.45 603.20 701.27 605.99 C 719.98 608.52 739.06 608.59 757.73 605.85 C 770.83 603.93 783.89 599.99 795.73 593.67 C 805.91 588.22 815.11 580.47 821.36 570.61 C 826.96 561.73 829.74 551.18 829.49 540.66 C 829.23 529.75 825.81 519.00 819.78 509.84 C 812.59 498.98 802.93 489.92 792.04 482.78 C 777.63 473.34 761.76 466.08 745.22 461.04 C 730.08 456.41 714.39 453.64 698.61 452.88 C 682.26 452.09 665.91 453.61 649.79 457.26 C 632.74 461.12 616.27 467.58 600.56 475.87 C 586.29 483.42 572.76 492.45 560.10 502.77 C 553.48 508.15 547.05 513.80 540.85 519.67 L 538.00 522.37 L 536.00 520.48 C 527.75 512.72 519.09 505.41 510.07 498.68 C 499.76 491.01 488.94 484.09 477.72 477.92 C 465.34 471.12 452.62 465.04 439.53 459.77 L 440.00 447.00 Z",
-                stroke: `url(#${id}-main)`,
-                strokeWidth: "9",
-                strokeLinecap: "round",
-                filter: `url(#${id}-glow)`,
-                className: "k-laser-main-anim"
-              }
-            )
-          ]
-        }
-      ) }),
-      label && /* @__PURE__ */ jsx2("p", { className: "text-xs font-mono text-zinc-400 animate-pulse", children: label })
-    ] });
-  }
-  if (variant === "chromatic-sweep") {
-    return /* @__PURE__ */ jsxs2("div", { className: `flex flex-col items-center justify-center gap-3 ${className}`, children: [
-      /* @__PURE__ */ jsx2("style", { children: `
-          @keyframes spinHalo {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-          }
-          .k-halo-conic::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            border-radius: inherit;
-            background: conic-gradient(from 0deg, #13D9F2, #4B00E8, #E60082, transparent 65%, #13D9F2);
-            animation: spinHalo 2.2s linear infinite;
-          }
-        ` }),
-      /* @__PURE__ */ jsx2("div", { className: `relative p-0.5 rounded-2xl k-halo-conic overflow-hidden ${sizeMap[size]}`, children: /* @__PURE__ */ jsx2("div", { className: "relative z-10 w-full h-full rounded-2xl bg-black flex items-center justify-center p-2.5", children: customLogoNode || /* @__PURE__ */ jsx2(KontyraLogo, { className: "w-full h-full object-contain", idPrefix: "sweep" }) }) }),
-      label && /* @__PURE__ */ jsx2("p", { className: "text-xs font-mono text-zinc-400 animate-pulse", children: label })
-    ] });
-  }
   if (variant === "micro") {
-    return /* @__PURE__ */ jsxs2("span", { className: `inline-flex items-center gap-2 ${className}`, children: [
-      /* @__PURE__ */ jsx2("span", { className: "w-4 h-4 animate-pulse shrink-0", children: customLogoNode || /* @__PURE__ */ jsx2(KontyraLogo, { className: "w-full h-full object-contain", idPrefix: "micro" }) }),
+    return /* @__PURE__ */ jsxs("span", { className: `inline-flex items-center gap-2 ${className}`, children: [
+      /* @__PURE__ */ jsx2("span", { className: "w-3.5 h-3.5 border-2 border-white/20 border-t-white rounded-full animate-spin shrink-0" }),
       label && /* @__PURE__ */ jsx2("span", { children: label })
     ] });
   }
-  return /* @__PURE__ */ jsxs2("div", { className: `flex flex-col items-center justify-center gap-3 ${className}`, children: [
-    /* @__PURE__ */ jsx2("style", { children: `
-        @keyframes kPulseGlow {
-          0%, 100% {
-            transform: scale(0.97);
-            filter: drop-shadow(0 0 16px rgba(19, 217, 242, 0.4)) drop-shadow(0 0 28px rgba(230, 0, 130, 0.3));
-          }
-          50% {
-            transform: scale(1.04);
-            filter: drop-shadow(0 0 26px rgba(19, 217, 242, 0.75)) drop-shadow(0 0 46px rgba(230, 0, 130, 0.6));
-          }
-        }
-        @keyframes kOrbitCw {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        @keyframes kOrbitCcw {
-          from { transform: rotate(360deg); }
-          to { transform: rotate(0deg); }
-        }
-        .k-pulse-logo {
-          animation: kPulseGlow 2.4s ease-in-out infinite;
-        }
-        .k-orbit-cw {
-          animation: kOrbitCw 2.8s linear infinite;
-        }
-        .k-orbit-ccw {
-          animation: kOrbitCcw 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-      ` }),
-    /* @__PURE__ */ jsxs2("div", { className: `relative flex items-center justify-center ${sizeMap[size]}`, children: [
-      /* @__PURE__ */ jsx2("div", { className: "absolute inset-[-6px] rounded-full border border-dashed border-[#13D9F2]/30 k-orbit-cw pointer-events-none", children: /* @__PURE__ */ jsx2("div", { className: "w-2 h-2 rounded-full bg-[#13D9F2] shadow-[0_0_8px_#13D9F2] absolute -top-1 left-1/2 -translate-x-1/2" }) }),
-      /* @__PURE__ */ jsx2("div", { className: "absolute inset-[-14px] rounded-full border border-dashed border-[#E60082]/25 k-orbit-ccw pointer-events-none", children: /* @__PURE__ */ jsx2("div", { className: "w-2 h-2 rounded-full bg-[#E60082] shadow-[0_0_10px_#E60082] absolute -bottom-1 left-1/2 -translate-x-1/2" }) }),
-      /* @__PURE__ */ jsx2("div", { className: "relative z-10 w-full h-full k-pulse-logo flex items-center justify-center", children: customLogoNode || /* @__PURE__ */ jsx2(KontyraLogo, { className: "w-full h-full object-contain", idPrefix: "neural" }) })
-    ] }),
+  return /* @__PURE__ */ jsxs("div", { className: `flex flex-col items-center justify-center gap-3 ${className}`, children: [
+    /* @__PURE__ */ jsx2("div", { className: "relative flex items-center justify-center", children: /* @__PURE__ */ jsx2("div", { className: `${sizeMap[size]} border-2 border-white/20 border-t-white rounded-full animate-spin` }) }),
     label && /* @__PURE__ */ jsx2("p", { className: "text-xs font-mono text-zinc-400 animate-pulse", children: label })
   ] });
 };
@@ -261,7 +72,7 @@ import {
   Building2,
   X
 } from "lucide-react";
-import { Fragment, jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
+import { Fragment, jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
 var KONTYRA_ECOSYSTEM_APPS = [
   {
     id: "accounts",
@@ -393,11 +204,11 @@ var MobileNavbar = ({
     if (logoUrl) return /* @__PURE__ */ jsx3("img", { src: logoUrl, alt: appName, className: "w-5 h-5 object-contain" });
     return /* @__PURE__ */ jsx3(KontyraLogo, { className: "w-6 h-6", idPrefix });
   };
-  return /* @__PURE__ */ jsxs3(Fragment, { children: [
-    /* @__PURE__ */ jsxs3("header", { className: "md:hidden sticky top-0 z-40 h-14 w-full bg-black/85 backdrop-blur-xl border-b border-white/[0.08] px-4 flex items-center justify-between", children: [
-      /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-2.5", children: [
+  return /* @__PURE__ */ jsxs2(Fragment, { children: [
+    /* @__PURE__ */ jsxs2("header", { className: "md:hidden sticky top-0 z-40 h-14 w-full bg-black/85 backdrop-blur-xl border-b border-white/[0.08] px-4 flex items-center justify-between", children: [
+      /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-2.5", children: [
         /* @__PURE__ */ jsx3("div", { className: "w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden shrink-0", children: renderLogo("nav-hdr-pkg") }),
-        /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-1.5", children: [
+        /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-1.5", children: [
           /* @__PURE__ */ jsx3("span", { className: "font-extrabold text-sm tracking-tight text-white", children: appName }),
           appBadge && /* @__PURE__ */ jsx3(
             "span",
@@ -413,9 +224,9 @@ var MobileNavbar = ({
           )
         ] })
       ] }),
-      /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-2", children: [
+      /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-2", children: [
         actionsSlot,
-        /* @__PURE__ */ jsxs3("div", { className: "relative", ref: switcherRef, children: [
+        /* @__PURE__ */ jsxs2("div", { className: "relative", ref: switcherRef, children: [
           /* @__PURE__ */ jsx3(
             "button",
             {
@@ -427,9 +238,9 @@ var MobileNavbar = ({
               children: /* @__PURE__ */ jsx3(LayoutGrid, { className: "w-4 h-4 text-zinc-300" })
             }
           ),
-          appSwitcherOpen && /* @__PURE__ */ jsxs3("div", { className: "absolute right-0 top-full mt-2 w-[300px] rounded-2xl bg-zinc-950/98 border border-white/15 shadow-2xl backdrop-blur-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150", children: [
-            /* @__PURE__ */ jsxs3("div", { className: "flex items-center justify-between px-1 pb-2 mb-2 border-b border-white/5", children: [
-              /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-1.5", children: [
+          appSwitcherOpen && /* @__PURE__ */ jsxs2("div", { className: "absolute right-0 top-full mt-2 w-[300px] rounded-2xl bg-zinc-950/98 border border-white/15 shadow-2xl backdrop-blur-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150", children: [
+            /* @__PURE__ */ jsxs2("div", { className: "flex items-center justify-between px-1 pb-2 mb-2 border-b border-white/5", children: [
+              /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-1.5", children: [
                 /* @__PURE__ */ jsx3("div", { className: "w-2 h-2 rounded-full animate-pulse", style: { backgroundColor: accentColor } }),
                 /* @__PURE__ */ jsx3("span", { className: "text-[10px] font-mono uppercase font-bold text-zinc-300 tracking-wider", children: "Ecosystem Apps" })
               ] }),
@@ -446,7 +257,7 @@ var MobileNavbar = ({
             ] }),
             /* @__PURE__ */ jsx3("div", { className: "grid grid-cols-2 gap-1.5 max-h-[280px] overflow-y-auto", children: KONTYRA_ECOSYSTEM_APPS.map((app) => {
               const Icon = app.icon;
-              return /* @__PURE__ */ jsxs3(
+              return /* @__PURE__ */ jsxs2(
                 "a",
                 {
                   href: app.url,
@@ -455,7 +266,7 @@ var MobileNavbar = ({
                   onClick: () => setAppSwitcherOpen(false),
                   className: "flex flex-col justify-between p-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all",
                   children: [
-                    /* @__PURE__ */ jsxs3("div", { className: "flex items-center justify-between mb-1", children: [
+                    /* @__PURE__ */ jsxs2("div", { className: "flex items-center justify-between mb-1", children: [
                       /* @__PURE__ */ jsx3(
                         "div",
                         {
@@ -480,9 +291,9 @@ var MobileNavbar = ({
             onClick: () => setIsOpen(!isOpen),
             className: "w-9 h-9 flex flex-col items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 rounded-xl border border-white/10 active:scale-95 transition-all focus:outline-none",
             "aria-label": "Toggle Navigation Drawer",
-            children: isOpen ? /* @__PURE__ */ jsx3(X, { className: "w-4 h-4 text-white" }) : /* @__PURE__ */ jsxs3("div", { className: "flex flex-col items-start gap-1 w-5", children: [
+            children: isOpen ? /* @__PURE__ */ jsx3(X, { className: "w-4 h-4 text-white" }) : /* @__PURE__ */ jsxs2("div", { className: "flex flex-col items-start gap-1 w-5", children: [
               /* @__PURE__ */ jsx3("span", { className: "w-5 h-[2px] bg-white rounded-full transition-all" }),
-              /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-1", children: [
+              /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-1", children: [
                 /* @__PURE__ */ jsx3(
                   "span",
                   {
@@ -500,7 +311,7 @@ var MobileNavbar = ({
         )
       ] })
     ] }),
-    isOpen && /* @__PURE__ */ jsxs3("div", { className: "md:hidden fixed inset-0 z-50 flex flex-col justify-end", children: [
+    isOpen && /* @__PURE__ */ jsxs2("div", { className: "md:hidden fixed inset-0 z-50 flex flex-col justify-end", children: [
       /* @__PURE__ */ jsx3(
         "div",
         {
@@ -508,13 +319,13 @@ var MobileNavbar = ({
           onClick: () => setIsOpen(false)
         }
       ),
-      /* @__PURE__ */ jsxs3("div", { className: "relative w-full max-h-[85vh] flex flex-col justify-between bg-zinc-950/98 border-t border-white/15 rounded-t-3xl p-5 shadow-2xl z-10 overflow-y-auto animate-in slide-in-from-bottom duration-300", children: [
+      /* @__PURE__ */ jsxs2("div", { className: "relative w-full max-h-[85vh] flex flex-col justify-between bg-zinc-950/98 border-t border-white/15 rounded-t-3xl p-5 shadow-2xl z-10 overflow-y-auto animate-in slide-in-from-bottom duration-300", children: [
         /* @__PURE__ */ jsx3("div", { className: "w-10 h-1 rounded-full bg-white/20 hover:bg-white/40 mx-auto mb-4 shrink-0 transition-colors cursor-grab" }),
-        /* @__PURE__ */ jsxs3("div", { className: "space-y-6", children: [
-          /* @__PURE__ */ jsxs3("div", { className: "flex items-center justify-between pb-4 border-b border-white/10", children: [
-            /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-2.5", children: [
+        /* @__PURE__ */ jsxs2("div", { className: "space-y-6", children: [
+          /* @__PURE__ */ jsxs2("div", { className: "flex items-center justify-between pb-4 border-b border-white/10", children: [
+            /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-2.5", children: [
               /* @__PURE__ */ jsx3("div", { className: "w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden", children: renderLogo("sheet-hdr-pkg") }),
-              /* @__PURE__ */ jsxs3("div", { children: [
+              /* @__PURE__ */ jsxs2("div", { children: [
                 /* @__PURE__ */ jsx3("span", { className: "font-extrabold text-sm tracking-tight text-white block", children: appName }),
                 /* @__PURE__ */ jsx3("span", { className: "text-[10px] font-mono text-zinc-400", children: "Kontyra Unified Navigation" })
               ] })
@@ -529,12 +340,12 @@ var MobileNavbar = ({
               }
             )
           ] }),
-          /* @__PURE__ */ jsx3("nav", { className: "space-y-5", children: navGroups.map((group, gIdx) => /* @__PURE__ */ jsxs3("div", { className: "space-y-1.5", children: [
+          /* @__PURE__ */ jsx3("nav", { className: "space-y-5", children: navGroups.map((group, gIdx) => /* @__PURE__ */ jsxs2("div", { className: "space-y-1.5", children: [
             /* @__PURE__ */ jsx3("p", { className: "text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500 px-2", children: group.title }),
             /* @__PURE__ */ jsx3("div", { className: "space-y-1", children: group.items.map((item) => {
               const Icon = item.icon;
               const isCurrent = item.isActive;
-              return /* @__PURE__ */ jsxs3(
+              return /* @__PURE__ */ jsxs2(
                 "button",
                 {
                   type: "button",
@@ -551,7 +362,7 @@ var MobileNavbar = ({
                         }
                       }
                     ),
-                    /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-3", children: [
+                    /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-3", children: [
                       Icon && /* @__PURE__ */ jsx3(
                         Icon,
                         {
@@ -569,8 +380,8 @@ var MobileNavbar = ({
             }) })
           ] }, gIdx)) })
         ] }),
-        /* @__PURE__ */ jsx3("div", { className: "pt-4 mt-6 border-t border-white/10", children: /* @__PURE__ */ jsxs3("div", { className: "p-3 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between", children: [
-          /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-2.5 min-w-0", children: [
+        /* @__PURE__ */ jsx3("div", { className: "pt-4 mt-6 border-t border-white/10", children: /* @__PURE__ */ jsxs2("div", { className: "p-3 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between", children: [
+          /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-2.5 min-w-0", children: [
             /* @__PURE__ */ jsx3(
               "div",
               {
@@ -582,7 +393,7 @@ var MobileNavbar = ({
                 children: user?.avatarUrl ? /* @__PURE__ */ jsx3("img", { src: user.avatarUrl, alt: "Avatar", className: "w-full h-full object-cover" }) : /* @__PURE__ */ jsx3(UserIcon, { className: "w-4 h-4", style: { color: accentColor } })
               }
             ),
-            /* @__PURE__ */ jsxs3("div", { className: "min-w-0", children: [
+            /* @__PURE__ */ jsxs2("div", { className: "min-w-0", children: [
               /* @__PURE__ */ jsx3("p", { className: "text-xs font-bold text-white truncate", children: user?.name || (user ? "Authenticated User" : "Guest") }),
               /* @__PURE__ */ jsx3("p", { className: "text-[10px] font-mono text-zinc-400 truncate", children: user?.tier || "Kontyra Member" })
             ] })

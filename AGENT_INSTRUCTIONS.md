@@ -80,7 +80,7 @@ Whenever an interactive box or card is selected or focused, wrap or animate a sm
 ## 3. Navigation Bar Architecture (Height: Exactly 56px)
 
 1. **Sticky Top:** `h-14` (`56px`), `bg-black/85 backdrop-blur-xl border-b border-white/[0.08]`.
-2. **Left Logo:** Use the official Kontyra gradient SVG vector mark (`viewBox="240 285 545 340"` from `kontyra-gradient.svg`).
+2. **Left Logo:** Use the official Kontyra SVG vector mark (`viewBox="0 0 866 491"` from `kontyra-icon.svg` / `kontyra-white-icon.svg`).
 3. **STRICTLY NO 3-Line Hamburger (☰):** Generic horizontal 3-line hamburger buttons are forbidden. Mobile headers deploy **Kontyra Proprietary Triggers**:
    - **Asymmetric Pulse Dash (Primary):** Sleek 20px top bar + 10px lower dash with live accent optic dot (`animate-pulse`), smoothly morphing to `✕`.
    - **Bento Launcher:** `LayoutGrid` 9-dot / 4-dot ecosystem launcher.
@@ -130,3 +130,15 @@ Every web application (unless in an embedded full-screen IDE code editor) must a
 - **Company:** About Kontyra, Ecosystem, Careers, GitHub.
 - **Legal:** Privacy Policy, Terms of Service, Cookies, Security.
 - **Bottom Baseline:** `© 2026 Kontyra Inc. All rights reserved. Pure Black (#000000) • Hairline Outlines • Specular Highlights`.
+
+---
+
+## 7. Mandatory Secret & API Key Vaulting Law
+
+> [!IMPORTANT]
+> **RULE OF ENGAGEMENT: VAULT ALL SECRETS IN KONTYRA BRAND.**
+> Whenever the user provides, generates, or updates ANY secret, API token, authentication credential, or private key (e.g., Vercel tokens, GitHub PATs, Resend keys, Firebase credentials, database connection strings):
+> 1. The agent MUST IMMEDIATELY store and persist it in `Kontyra-brand/.env`.
+> 2. Ensure `Kontyra-brand/.gitignore` prevents `.env` and `*.env` from ever being pushed to version control.
+> 3. Document the purpose, scope, account owner, and expiration in comments inside `Kontyra-brand/.env`.
+

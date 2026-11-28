@@ -3,21 +3,15 @@ import React from 'react';
 interface KontyraLogoProps {
     className?: string;
     idPrefix?: string;
+    size?: number | string;
 }
 /**
- * Authentic Dual-Loop Kontyra Brand Mark Vector
- * Uses exact viewBox="240 285 545 340" and official gradient color stops.
+ * Authentic Kontyra Brand Mark Vector
+ * Uses official viewBox="0 0 866 491" and clean monochrome styling.
  */
 declare const KontyraLogo: React.FC<KontyraLogoProps>;
 
 interface KontyraLoaderProps {
-    /**
-     * Archetype variant:
-     * - "neural-pulse": Breathing logo with twin concentric orbiting particle rings (default boot)
-     * - "laser-trace": Glowing laser stroke tracing directly along the authentic twin-loop contours
-     * - "chromatic-sweep": Rotating conic halo card with specular logo glint
-     * - "micro": Compact 20px inline / in-button pulsing loader
-     */
     variant?: 'neural-pulse' | 'laser-trace' | 'chromatic-sweep' | 'micro';
     size?: 'sm' | 'md' | 'lg' | 'xl';
     label?: string;

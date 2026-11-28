@@ -73,24 +73,8 @@ Every product adapts these 4 kinetic archetypes to its **own SVG geometry** and 
 For platform-level handshakes and cross-ecosystem routing:
 
 ```html
-<svg viewBox="240 285 545 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="leftGrad" x1="250" y1="300" x2="520" y2="610" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#13D9F2"/>
-      <stop offset="48%" stop-color="#079BFF"/>
-      <stop offset="100%" stop-color="#0B45E8"/>
-    </linearGradient>
-    <linearGradient id="mainGrad" x1="440" y1="320" x2="780" y2="610" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1747F2"/>
-      <stop offset="38%" stop-color="#4B00E8"/>
-      <stop offset="68%" stop-color="#B000D5"/>
-      <stop offset="100%" stop-color="#E60082"/>
-    </linearGradient>
-  </defs>
-  <!-- Left Loop -->
-  <path d="M 392.00 297.00 L 391.00 298.00 C ... Z" fill="url(#leftGrad)" fill-rule="evenodd"/>
-  <!-- Main / Right Loop -->
-  <path d="M 440.00 447.00 L 461.00 468.00 C ... Z" fill="url(#mainGrad)" fill-rule="evenodd"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 866 491" role="img" aria-label="Kontyra icon">
+  <path d="M 311 241 L 330 260 L 534 447 L 558 463 L 576 472 L 604 482 L 627 487 L 664 490 L 705 486 L 730 480 L 747 474 L 783 456 L 813 433 L 833 410 L 849 383 L 858 360 L 863 340 L 865 324 L 865 301 L 861 273 L 850 239 L 835 212 L 815 188 L 789 167 L 763 153 L 730 143 L 701 139 L 665 140 L 636 146 L 606 157 L 582 170 L 550 193 L 509 230 L 468 271 L 474 277 L 582 206 L 611 191 L 638 182 L 667 178 L 699 180 L 717 184 L 734 190 L 752 199 L 764 207 L 776 217 L 790 232 L 801 248 L 807 260 L 812 273 L 817 293 L 818 324 L 816 336 L 808 360 L 801 373 L 792 386 L 775 404 L 750 422 L 729 432 L 711 438 L 685 443 L 671 443 L 670 444 L 653 443 L 623 437 L 604 430 L 587 421 L 563 403 L 387 240 L 619 27 L 537 27 L 461 101 Z M 269 0 L 226 1 L 196 6 L 178 11 L 153 20 L 134 29 L 115 40 L 91 57 L 76 70 L 58 89 L 46 104 L 30 129 L 15 161 L 8 182 L 1 215 L 1 225 L 0 226 L 1 266 L 5 289 L 11 311 L 22 339 L 32 358 L 47 381 L 59 396 L 87 424 L 108 440 L 131 454 L 152 464 L 177 473 L 202 479 L 224 482 L 252 483 L 253 482 L 275 481 L 303 475 L 334 464 L 359 451 L 384 434 L 407 414 L 426 394 L 428 390 L 424 388 L 394 406 L 366 420 L 339 431 L 317 438 L 277 445 L 231 444 L 205 439 L 173 428 L 153 418 L 137 408 L 117 392 L 96 371 L 77 345 L 62 316 L 54 294 L 50 278 L 47 258 L 47 223 L 54 189 L 64 162 L 78 136 L 93 116 L 119 90 L 136 77 L 154 66 L 185 52 L 209 45 L 233 41 L 262 40 L 263 41 L 285 42 L 313 48 L 328 53 L 360 68 L 390 88 L 411 107 L 433 87 L 423 74 L 396 49 L 375 34 L 356 23 L 333 13 L 300 4 Z" fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd"/>
 </svg>
 ```
 
